@@ -364,520 +364,72 @@
        "exp": "A abstração é uma das funções centrais do SO na E/S: esconde as diferenças entre dispositivos e dá aos programas uma interface simples e sempre igual."
       }
      ],
-     "subs": [],
-     "from": "2027-02-02"
+     "from": "2026-11-29",
+     "subs": []
     },
     {
      "id": "p6ue0q4i",
      "title": "O Sistema de Ficheiros",
-     "html": "<p>Toda a informação que fica guardada no computador está organizada em <strong>ficheiros</strong>. O <strong>sistema de ficheiros</strong> é a parte do sistema operativo que decide como esses ficheiros são nomeados, organizados, guardados no disco e protegidos.</p><h2>1. O ficheiro e os seus atributos</h2><p>Um ficheiro é um conjunto de dados identificado por um <strong>nome</strong>. Para o utilizador é uma unidade indivisível; para o sistema, é um conjunto de blocos espalhados pelo disco.</p><p>Além do conteúdo, cada ficheiro tem <strong>metadados</strong>, ou atributos:</p><ul><li><strong>Nome e extensão</strong>, que sugere o tipo: <code>.txt</code>, <code>.docx</code>, <code>.mp4</code>.</li><li><strong>Tamanho</strong>, em bytes.</li><li><strong>Datas</strong> de criação, da última alteração e do último acesso.</li><li><strong>Dono</strong> e <strong>permissões</strong>.</li><li><strong>Localização</strong>: os blocos que ocupa no disco.</li></ul><p>As operações básicas são sempre as mesmas: <em>criar</em>, <em>abrir</em>, <em>ler</em>, <em>escrever</em>, <em>fechar</em>, <em>mudar o nome</em> e <em>apagar</em>.</p><h2>2. Pastas e caminhos</h2><p>As <strong>pastas</strong>, ou diretórios, organizam os ficheiros numa <strong>árvore</strong>. Cada ficheiro é localizado por um <strong>caminho</strong>:</p><ul><li><strong>Caminho absoluto</strong>: parte da raiz. Em Windows, <code>C:\\Users\\aluno\\Documentos\\notas.txt</code>; em Linux, <code>/home/aluno/notas.txt</code>.</li><li><strong>Caminho relativo</strong>: parte da pasta atual. <code>notas.txt</code> ou <code>..\\Imagens\\foto.jpg</code>.</li></ul><p>Windows usa a barra invertida <code>\\</code> e letras de unidade; Linux usa a barra <code>/</code> e uma única árvore, onde os discos são <strong>montados</strong> em pastas.</p><h2>3. Como os ficheiros são guardados no disco</h2><p>O disco é dividido em <strong>blocos</strong> (ou <i>clusters</i>) de tamanho fixo, normalmente 4 KB. Um ficheiro de 10 KB ocupa três blocos, e sobra espaço no último: é a <strong>fragmentação interna</strong>.</p><p>Há três formas clássicas de registar que blocos pertencem a que ficheiro:</p><ul><li><strong>Alocação contígua</strong>: blocos seguidos. É rápida a ler, mas difícil de manter quando os ficheiros crescem.</li><li><strong>Alocação ligada</strong>: cada bloco aponta para o seguinte. Usa bem o espaço, mas o acesso direto é lento. É a base da <strong>FAT</strong>.</li><li><strong>Alocação indexada</strong>: um bloco de índice guarda a lista de todos os blocos do ficheiro. É a base dos <strong>i-nodes</strong> do Linux.</li></ul><h2>4. Sistemas de ficheiros mais usados</h2><table><thead><tr><th>Sistema</th><th>Onde se usa</th><th>Notas</th></tr></thead><tbody><tr><td><strong>FAT32</strong></td><td>Pens e cartões antigos</td><td>Compatível com tudo, mas limita cada ficheiro a 4 GB</td></tr><tr><td><strong>exFAT</strong></td><td>Pens e discos externos</td><td>Sem o limite de 4 GB; lido por Windows, macOS e Linux</td></tr><tr><td><strong>NTFS</strong></td><td>Windows</td><td>Permissões, cifra, compressão e <i>journaling</i></td></tr><tr><td><strong>ext4</strong></td><td>Linux</td><td>Permissões, <i>journaling</i>, bom desempenho</td></tr><tr><td><strong>APFS</strong></td><td>macOS</td><td>Otimizado para SSD</td></tr></tbody></table><h2>5. Journaling: proteger contra falhas</h2><p>Se faltar a energia a meio de uma escrita, o sistema de ficheiros pode ficar inconsistente. O <strong><i>journaling</i></strong> resolve isso: antes de alterar os dados, o sistema regista num <strong>diário</strong> o que vai fazer. Ao arrancar, basta ler o diário e concluir ou desfazer as operações interrompidas, em vez de verificar o disco inteiro.</p><h2>6. Permissões</h2><p>O sistema de ficheiros guarda <strong>quem pode fazer o quê</strong> com cada ficheiro.</p><ul><li><strong>Windows (NTFS)</strong>: listas de controlo de acesso, com permissões como Ler, Escrever, Modificar e Controlo total, atribuídas a utilizadores e grupos.</li><li><strong>Linux</strong>: três permissões, <strong>r</strong> (ler), <strong>w</strong> (escrever) e <strong>x</strong> (executar), para três categorias: dono, grupo e outros. O comando <code>chmod 644 notas.txt</code> dá leitura e escrita ao dono e só leitura aos restantes.</li></ul><h2>7. Formatar, apagar e recuperar</h2><p><strong>Formatar</strong> é criar um sistema de ficheiros novo numa partição: apaga a estrutura, não necessariamente os dados.</p><p>Quando se <strong>apaga</strong> um ficheiro, normalmente o sistema só marca os blocos como livres e remove a entrada da pasta. Os dados continuam lá até serem escritos por cima, e é por isso que existem programas de recuperação. Para apagar mesmo, é preciso <strong>sobrescrever</strong>.</p><p>A <strong>fragmentação externa</strong> acontece quando um ficheiro fica espalhado por blocos distantes. Nos discos mecânicos prejudica a velocidade e justifica a desfragmentação; nos <strong>SSD não se desfragmenta</strong>, porque não há deslocação de cabeças e as escritas extra desgastam a memória.</p><h2>Resumo</h2><ul><li>O sistema de ficheiros organiza, nomeia, guarda e protege a informação em disco.</li><li>Cada ficheiro tem conteúdo e <strong>metadados</strong>; as pastas organizam tudo numa árvore, percorrida por <strong>caminhos</strong>.</li><li>O disco é dividido em <strong>blocos</strong>, atribuídos de forma contígua, ligada ou indexada.</li><li><strong>NTFS</strong>, <strong>ext4</strong> e <strong>exFAT</strong> servem necessidades diferentes; o <strong><i>journaling</i></strong> protege contra falhas de energia.</li><li>Apagar não é destruir: os dados ficam no disco até serem sobrescritos.</li></ul>",
-     "quiz": [
-      {
-       "q": "O que é um bloco (ou cluster) num sistema de ficheiros?",
-       "opts": [
-        "A unidade mínima de espaço que o sistema atribui a um ficheiro.",
-        "Um ficheiro protegido contra escrita.",
-        "A zona do disco onde fica o sistema operativo.",
-        "Um conjunto de pastas com o mesmo dono."
-       ],
-       "ok": 0,
-       "exp": "O disco é dividido em blocos de tamanho fixo, tipicamente 4 KB. Um ficheiro ocupa sempre um número inteiro de blocos, o que gera sobra no último: a fragmentação interna."
-      },
-      {
-       "q": "Qual é a vantagem principal do journaling?",
-       "opts": [
-        "Aumentar a velocidade de leitura dos ficheiros grandes.",
-        "Permitir recuperar rapidamente a consistência depois de uma falha de energia.",
-        "Comprimir os ficheiros para ocuparem menos espaço.",
-        "Impedir que utilizadores sem permissão abram ficheiros."
-       ],
-       "ok": 1,
-       "exp": "O diário regista as operações antes de serem feitas. Ao arrancar, o sistema lê o diário e conclui ou desfaz o que ficou a meio, sem ter de verificar o disco inteiro."
-      },
-      {
-       "q": "Queres copiar um ficheiro de 8 GB para uma pen. Qual destes sistemas de ficheiros NÃO serve?",
-       "opts": [
-        "exFAT",
-        "NTFS",
-        "FAT32",
-        "ext4"
-       ],
-       "ok": 2,
-       "exp": "O FAT32 limita cada ficheiro a 4 GB. Para ficheiros maiores numa pen usa-se exFAT, que é lido por Windows, macOS e Linux."
-      },
-      {
-       "q": "Em Linux, o que significa a permissão rwx para o dono de um ficheiro?",
-       "opts": [
-        "Pode ler, escrever e executar o ficheiro.",
-        "Pode ler, mas não alterar nem executar.",
-        "Pode apagar o ficheiro, mas não lê-lo.",
-        "O ficheiro está protegido contra todos os utilizadores."
-       ],
-       "ok": 0,
-       "exp": "As três letras representam ler (r), escrever (w) e executar (x). São definidas separadamente para o dono, o grupo e os outros utilizadores."
-      },
-      {
-       "q": "Porque é que não se deve desfragmentar um SSD?",
-       "opts": [
-        "Porque os SSD não usam sistema de ficheiros.",
-        "Porque a desfragmentação apaga os dados.",
-        "Porque não há ganho de velocidade e as escritas extra desgastam a memória.",
-        "Porque os SSD não permitem apagar ficheiros."
-       ],
-       "ok": 2,
-       "exp": "Num SSD não há cabeças a deslocar-se, por isso a fragmentação não prejudica o desempenho. Desfragmentar só acrescenta ciclos de escrita, que são limitados."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2026-02-20",
+     "subs": []
     },
     {
      "id": "p030sk95",
      "title": "Gestão de Recursos",
-     "html": "<p>Um computador tem recursos limitados e muitos programas a querer usá-los ao mesmo tempo. <strong>Gerir recursos</strong> é decidir quem usa o quê, durante quanto tempo e por que ordem, de modo que o sistema seja rápido, justo e estável.</p><h2>1. Que recursos existem</h2><ul><li><strong>Processador:</strong> tempo de execução, medido em fatias de milissegundos.</li><li><strong>Memória:</strong> espaço em RAM para cada processo.</li><li><strong>Armazenamento:</strong> espaço em disco e acesso aos discos.</li><li><strong>Dispositivos:</strong> impressora, rede, placa de som.</li><li><strong>Ficheiros:</strong> um ficheiro aberto para escrita por um programa não pode ser alterado por outro ao mesmo tempo.</li></ul><h2>2. Escalonamento do processador</h2><p>O <strong>escalonador</strong> decide qual o próximo processo a usar o processador. Os critérios mais usados são:</p><table><thead><tr><th>Algoritmo</th><th>Como funciona</th><th>Problema</th></tr></thead><tbody><tr><td><strong>FCFS</strong> (primeiro a chegar)</td><td>Por ordem de chegada</td><td>Um processo longo atrasa todos os outros</td></tr><tr><td><strong>SJF</strong> (mais curto primeiro)</td><td>Executa primeiro o que demora menos</td><td>É preciso prever a duração; os longos podem nunca correr</td></tr><tr><td><strong>Round Robin</strong></td><td>Cada processo recebe uma fatia de tempo, por turnos</td><td>Fatia mal escolhida: muito curta gasta tempo em trocas, muito longa torna o sistema lento a responder</td></tr><tr><td><strong>Prioridades</strong></td><td>Quem tem prioridade mais alta corre primeiro</td><td><i>Starvation</i>: os de prioridade baixa podem esperar indefinidamente</td></tr></tbody></table><p>Os sistemas reais combinam estas ideias: usam filas com prioridades diferentes e vão ajustando a prioridade conforme o comportamento do processo. Para evitar a <i>starvation</i> usa-se o <strong>envelhecimento</strong>: quem espera há muito tempo sobe de prioridade.</p><h2>3. Recursos partilhados e exclusão mútua</h2><p>Alguns recursos não podem ser usados por dois processos ao mesmo tempo. A zona de código onde um processo acede a um recurso partilhado chama-se <strong>secção crítica</strong>, e a regra de que só um lá pode estar de cada vez chama-se <strong>exclusão mútua</strong>.</p><p>Para a garantir usam-se mecanismos como os <strong>semáforos</strong> e os <strong><i>mutex</i></strong>, que funcionam como uma chave: quem a tem entra, os outros esperam.</p><h2>4. Impasse (deadlock)</h2><p>Um <strong>impasse</strong> acontece quando dois ou mais processos ficam bloqueados à espera uns dos outros. O exemplo clássico: o processo A tem a impressora e espera pelo digitalizador; o processo B tem o digitalizador e espera pela impressora. Nenhum avança.</p><p>Um impasse só é possível quando se verificam as <strong>quatro condições</strong> em simultâneo:</p><ol><li><strong>Exclusão mútua:</strong> o recurso só serve um de cada vez.</li><li><strong>Posse e espera:</strong> um processo guarda o que já tem enquanto espera por mais.</li><li><strong>Sem expropriação:</strong> o recurso não pode ser retirado à força.</li><li><strong>Espera circular:</strong> existe um ciclo de processos à espera uns dos outros.</li></ol><p>Para lidar com isto, o sistema pode <strong>prevenir</strong> (quebrando uma das condições, por exemplo exigindo que cada processo peça todos os recursos de uma vez), <strong>detetar e recuperar</strong> (terminando um dos processos) ou simplesmente <strong>ignorar</strong>, que é o que a maioria dos sistemas de uso geral faz, por ser raro.</p><h2>5. Limitar e medir o uso</h2><ul><li><strong>Quotas de disco:</strong> limitam o espaço por utilizador, muito usadas em servidores de escola.</li><li><strong>Limites de memória e de processador:</strong> impedem que um programa sozinho esgote a máquina.</li><li><strong>Monitorização:</strong> o <strong>Gestor de Tarefas</strong> no Windows e os comandos <code>top</code> ou <code>htop</code> no Linux mostram quem está a consumir o quê.</li></ul><p>Quando um computador fica lento, é por aqui que se começa: ver se o que falta é processador, memória ou disco.</p><h2>Resumo</h2><ul><li>Gerir recursos é decidir quem usa o quê, quando e durante quanto tempo.</li><li>O <strong>escalonador</strong> reparte o processador; o <strong>Round Robin</strong> dá fatias de tempo por turnos e é a base dos sistemas interativos.</li><li>A <strong>exclusão mútua</strong> protege recursos que só servem um processo de cada vez.</li><li>O <strong>impasse</strong> exige quatro condições em simultâneo e resolve-se por prevenção, deteção ou expropriação.</li><li>Quotas e monitorização mantêm o sistema sob controlo.</li></ul>",
-     "quiz": [
-      {
-       "q": "No escalonamento Round Robin, o que recebe cada processo?",
-       "opts": [
-        "Uma prioridade fixa atribuída pelo utilizador.",
-        "Uma fatia de tempo do processador, por turnos.",
-        "Uma cópia privada do processador.",
-        "O direito de correr até terminar."
-       ],
-       "ok": 1,
-       "exp": "O Round Robin dá a cada processo um quantum de tempo. Quando acaba, o processo volta ao fim da fila. É o que dá a sensação de que tudo corre ao mesmo tempo."
-      },
-      {
-       "q": "O que é a starvation no escalonamento por prioridades?",
-       "opts": [
-        "O sistema ficar sem memória disponível.",
-        "Um processo de prioridade baixa nunca chegar a ser executado.",
-        "Dois processos bloquearem-se mutuamente.",
-        "O processador funcionar abaixo da frequência normal."
-       ],
-       "ok": 1,
-       "exp": "Se chegarem sempre processos de prioridade alta, os de prioridade baixa esperam indefinidamente. A solução habitual é o envelhecimento: subir a prioridade de quem espera há muito."
-      },
-      {
-       "q": "Qual destas NÃO é uma das quatro condições necessárias para haver impasse?",
-       "opts": [
-        "Exclusão mútua",
-        "Espera circular",
-        "Posse e espera",
-        "Igualdade de prioridades"
-       ],
-       "ok": 3,
-       "exp": "As quatro condições são exclusão mútua, posse e espera, ausência de expropriação e espera circular. As prioridades não têm relação com o impasse."
-      },
-      {
-       "q": "Dois processos estão bloqueados: A tem a impressora e espera pelo digitalizador, B tem o digitalizador e espera pela impressora. Como se chama esta situação?",
-       "opts": [
-        "Starvation",
-        "Fragmentação",
-        "Impasse (deadlock)",
-        "Exclusão mútua"
-       ],
-       "ok": 2,
-       "exp": "É o exemplo clássico de impasse: existe uma espera circular e nenhum dos processos liberta o que já tem."
-      },
-      {
-       "q": "Um computador da sala está muito lento. Qual é a primeira ferramenta a usar para perceber porquê?",
-       "opts": [
-        "O Gestor de Tarefas, ou o comando top em Linux.",
-        "O desfragmentador de disco.",
-        "A verificação de erros do disco.",
-        "O editor de registo."
-       ],
-       "ok": 0,
-       "exp": "Começa-se por medir: ver se o que está esgotado é o processador, a memória ou o disco, e que processo está a consumi-lo. Só depois se escolhe a solução."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     },
     {
      "id": "p2lb5iqu",
      "title": "Proteção",
-     "html": "<p>Num computador usado por várias pessoas, ou ligado à Internet, é preciso garantir que cada utilizador e cada programa só faz aquilo a que tem direito. É isso a <strong>proteção</strong>.</p><p>Convém distinguir dois termos próximos: a <strong>proteção</strong> trata das ameaças que vêm <em>de dentro</em> do sistema, como um programa a tentar aceder à memória de outro; a <strong>segurança</strong> trata das ameaças <em>externas</em>, como um ataque pela rede ou o roubo do computador.</p><h2>1. Contas de utilizador e autenticação</h2><p>Tudo começa por saber <strong>quem</strong> está a usar o computador. A <strong>autenticação</strong> confirma a identidade por:</p><ul><li><strong>Algo que se sabe:</strong> palavra-passe ou PIN.</li><li><strong>Algo que se tem:</strong> cartão, telemóvel, chave de segurança.</li><li><strong>Algo que se é:</strong> impressão digital, rosto.</li></ul><p>Combinar dois destes fatores chama-se <strong>autenticação em dois passos</strong>, e é hoje a forma mais eficaz de proteger uma conta.</p><p>Depois da autenticação vem a <strong>autorização</strong>: o que é que aquela identidade pode fazer. São coisas diferentes, e muitas confusões nascem de as misturar.</p><h2>2. Tipos de conta e privilégios</h2><ul><li><strong>Administrador</strong> (Windows) ou <strong>root</strong> (Linux): pode tudo, incluindo instalar programas e alterar o sistema.</li><li><strong>Utilizador padrão:</strong> usa o computador, mas não altera o que afeta os outros.</li><li><strong>Convidado:</strong> acesso mínimo e temporário.</li></ul><p>O <strong>princípio do menor privilégio</strong> diz que cada utilizador e cada programa deve ter apenas os direitos indispensáveis ao seu trabalho. Trabalhar todo o dia com conta de administrador é o erro mais comum: se um programa malicioso for executado, corre com <em>os mesmos</em> privilégios do utilizador.</p><p>Por isso existem o <strong>UAC</strong> no Windows, que pede confirmação antes de elevar privilégios, e o <strong>sudo</strong> no Linux, que executa um comando como administrador depois de pedir a palavra-passe.</p><h2>3. Permissões sobre ficheiros</h2><p>É aqui que a proteção se torna concreta.</p><ul><li><strong>Windows (NTFS):</strong> cada ficheiro tem uma <strong>lista de controlo de acesso</strong>, com entradas do género «o grupo Alunos pode Ler e Executar». Permissões típicas: Ler, Escrever, Modificar, Controlo total.</li><li><strong>Linux:</strong> as permissões <strong>r</strong>, <strong>w</strong> e <strong>x</strong> aplicadas ao dono, ao grupo e aos outros. <code>chmod 750 pasta</code> dá tudo ao dono, leitura e entrada ao grupo, e nada aos restantes.</li></ul><p>As permissões da pasta e as do ficheiro combinam-se: não basta ter leitura no ficheiro se não houver autorização para entrar na pasta.</p><h2>4. Proteção dentro do próprio sistema</h2><ul><li><strong>Modo núcleo e modo utilizador:</strong> o processador tem dois níveis de execução. Os programas normais correm em modo utilizador, sem acesso direto ao hardware; para pedir um serviço, fazem uma <strong>chamada ao sistema</strong>, e só aí o núcleo atua.</li><li><strong>Memória virtual:</strong> cada processo vê um espaço de endereços próprio. Se tentar aceder a memória que não é sua, o hardware bloqueia e o sistema termina-o. É esta a razão pela qual um programa que falha não arrasta os outros.</li><li><strong>Isolamento:</strong> contentores e máquinas virtuais levam a mesma ideia mais longe, separando ambientes inteiros.</li></ul><h2>5. Registos e auditoria</h2><p>Proteger não é só impedir: é também <strong>saber o que aconteceu</strong>. Os sistemas registam tentativas de início de sessão, alterações de permissões e acessos a ficheiros sensíveis. No Windows usa-se o <strong>Visualizador de Eventos</strong>; no Linux, os ficheiros em <code>/var/log</code>.</p><h2>6. Boas práticas</h2><ul><li>Trabalhar com conta de utilizador padrão e elevar privilégios só quando é preciso.</li><li>Palavras-passe longas e diferentes em cada serviço, com autenticação em dois passos.</li><li>Sistema e aplicações atualizados: muitas falhas exploradas já tinham correção publicada.</li><li>Bloquear a sessão ao sair do lugar.</li><li>Cifrar o disco em portáteis, para que a perda do equipamento não seja a perda dos dados.</li></ul><h2>Resumo</h2><ul><li>A <strong>proteção</strong> trata das ameaças internas; a <strong>segurança</strong>, das externas.</li><li><strong>Autenticação</strong> é provar quem se é; <strong>autorização</strong> é o que se pode fazer.</li><li>O <strong>princípio do menor privilégio</strong> é a regra de ouro, e está por trás do UAC e do sudo.</li><li>O <strong>modo núcleo</strong> e a <strong>memória virtual</strong> impedem que um programa interfira com outro.</li><li>Os <strong>registos</strong> permitem saber o que aconteceu depois de acontecer.</li></ul>",
-     "quiz": [
-      {
-       "q": "Qual é a diferença entre autenticação e autorização?",
-       "opts": [
-        "Autenticação confirma quem é o utilizador; autorização define o que ele pode fazer.",
-        "Autenticação aplica-se a programas e autorização a pessoas.",
-        "São sinónimos usados em sistemas diferentes.",
-        "Autenticação é feita pelo hardware e autorização pelo utilizador."
-       ],
-       "ok": 0,
-       "exp": "Primeiro o sistema confirma a identidade (palavra-passe, impressão digital). Só depois decide que recursos essa identidade pode usar."
-      },
-      {
-       "q": "Porque é que não se deve usar a conta de administrador no dia a dia?",
-       "opts": [
-        "Porque o computador fica mais lento.",
-        "Porque um programa malicioso executado correria com privilégios totais.",
-        "Porque o administrador não pode abrir ficheiros pessoais.",
-        "Porque as contas de administrador expiram ao fim de 30 dias."
-       ],
-       "ok": 1,
-       "exp": "Os programas correm com os privilégios de quem os executa. Com conta padrão, o estrago possível é muito menor, e é por isso que existem o UAC e o sudo."
-      },
-      {
-       "q": "Em Linux, o comando chmod 750 pasta dá que permissões?",
-       "opts": [
-        "Tudo ao dono, leitura e execução ao grupo, nada aos outros.",
-        "Leitura a todos e escrita ao dono.",
-        "Controlo total a todos os utilizadores.",
-        "Só leitura, para qualquer pessoa."
-       ],
-       "ok": 0,
-       "exp": "O 7 é rwx para o dono, o 5 é r-x para o grupo e o 0 não dá nada aos outros. Nas pastas, o x significa poder entrar."
-      },
-      {
-       "q": "Porque é que um programa que falha não costuma arrastar os outros consigo?",
-       "opts": [
-        "Porque o sistema faz cópias de segurança da memória.",
-        "Porque cada processo tem o seu espaço de memória virtual e não pode aceder ao dos outros.",
-        "Porque os programas correm todos em modo núcleo.",
-        "Porque o processador reinicia a aplicação automaticamente."
-       ],
-       "ok": 1,
-       "exp": "A memória virtual isola cada processo. Se um tentar aceder a memória que não lhe pertence, o hardware bloqueia e o sistema termina apenas esse processo."
-      },
-      {
-       "q": "Um aluno consegue abrir um ficheiro onde tem permissão de leitura, mas recebe erro ao tentar lá chegar. Qual é a causa mais provável?",
-       "opts": [
-        "O ficheiro está corrompido.",
-        "Não tem permissão para entrar na pasta que o contém.",
-        "O disco está cheio.",
-        "O ficheiro está a ser usado por outro programa."
-       ],
-       "ok": 1,
-       "exp": "As permissões da pasta e do ficheiro combinam-se. Sem autorização para entrar na pasta, o ficheiro é inacessível, mesmo com permissão de leitura."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     },
     {
      "id": "pqaje7mc",
      "title": "Fiabilidade",
-     "html": "<p>Um sistema <strong>fiável</strong> é aquele que continua a funcionar como se espera, mesmo quando alguma coisa corre mal. Num computador pessoal uma avaria é um incómodo; num servidor de escola ou de empresa pode significar perder trabalho de meses.</p><h2>1. Conceitos e medidas</h2><ul><li><strong>Fiabilidade:</strong> probabilidade de o sistema funcionar sem falhas durante um certo tempo.</li><li><strong>Disponibilidade:</strong> percentagem do tempo em que está operacional. Os 99,9% anuais, muito citados, correspondem a quase <strong>9 horas</strong> de paragem por ano.</li><li><strong>MTBF</strong> (tempo médio entre falhas): quanto tempo, em média, um equipamento funciona antes de avariar.</li><li><strong>MTTR</strong> (tempo médio de reparação): quanto tempo demora a repor o serviço.</li></ul><p>Aumentar a fiabilidade significa aumentar o MTBF; aumentar a disponibilidade significa também reduzir o MTTR, por exemplo tendo peças de substituição à mão.</p><h2>2. Tolerância a falhas e redundância</h2><p>A ideia central é simples: <strong>não depender de uma única peça</strong>. Quando existe duplicação, a falha de um elemento não para o serviço. É isso a <strong>redundância</strong>: discos duplicados, duas fontes de alimentação, dois caminhos de rede, dois servidores.</p><h2>3. RAID</h2><p>O <strong>RAID</strong> junta vários discos num só volume lógico, com objetivos diferentes conforme o nível:</p><table><thead><tr><th>Nível</th><th>Como funciona</th><th>Tolera falhas?</th><th>Espaço útil</th></tr></thead><tbody><tr><td><strong>RAID 0</strong></td><td>Divide os dados por dois discos (<i>striping</i>)</td><td><strong>Não</strong>: se um falhar, perde-se tudo</td><td>100%</td></tr><tr><td><strong>RAID 1</strong></td><td>Espelho: o mesmo em dois discos</td><td>Sim, 1 disco</td><td>50%</td></tr><tr><td><strong>RAID 5</strong></td><td>Dados e paridade distribuídos por 3 ou mais discos</td><td>Sim, 1 disco</td><td>(n−1)/n</td></tr><tr><td><strong>RAID 6</strong></td><td>Dupla paridade</td><td>Sim, 2 discos</td><td>(n−2)/n</td></tr><tr><td><strong>RAID 10</strong></td><td>Espelhos combinados com divisão</td><td>Sim, 1 por espelho</td><td>50%</td></tr></tbody></table><p>Atenção a dois enganos frequentes: o <strong>RAID 0 não tem redundância nenhuma</strong>, apesar do nome, e <strong>RAID não é cópia de segurança</strong>. Se um ficheiro for apagado por engano ou cifrado por um <i>ransomware</i>, a alteração é replicada em todos os discos.</p><h2>4. Cópias de segurança</h2><p>É a última linha de defesa, e a mais importante.</p><ul><li><strong>Completa:</strong> copia tudo. Simples de restaurar, mas lenta e volumosa.</li><li><strong>Incremental:</strong> copia o que mudou desde a última cópia, seja qual for. Rápida, mas o restauro exige a cópia completa mais todas as incrementais.</li><li><strong>Diferencial:</strong> copia o que mudou desde a última cópia completa. Ocupa mais do que a incremental, mas restaura com apenas dois conjuntos.</li></ul><p>A regra prática mais usada é a <strong>3-2-1</strong>: três cópias dos dados, em dois tipos de suporte diferentes, e uma delas fora do local. E, acima de tudo: <strong>uma cópia que nunca foi testada não conta como cópia</strong>.</p><h2>5. Outras proteções</h2><ul><li><strong>UPS:</strong> alimentação ininterrupta, que dá tempo para gravar e desligar em condições durante uma falha de energia.</li><li><strong><i>Journaling</i>:</strong> no sistema de ficheiros, evita a corrupção quando há cortes de energia.</li><li><strong>Pontos de restauro e instantâneos:</strong> permitem voltar atrás depois de uma instalação problemática.</li><li><strong>Monitorização SMART:</strong> os discos avisam quando começam a falhar, e esse aviso deve ser levado a sério.</li><li><strong>Atualizações:</strong> muitas falhas são corrigidas antes de causarem problemas.</li></ul><h2>Resumo</h2><ul><li>Fiabilidade é funcionar sem falhar; disponibilidade é a fração de tempo operacional.</li><li>A <strong>redundância</strong> evita que uma única peça pare o sistema.</li><li>O <strong>RAID 1</strong> espelha, o <strong>5</strong> usa paridade e o <strong>0</strong> não protege nada.</li><li><strong>RAID não substitui cópias de segurança</strong>, porque replica também os erros.</li><li>A regra <strong>3-2-1</strong> e o <strong>teste do restauro</strong> são o que separa uma cópia real de uma ilusão.</li></ul>",
-     "quiz": [
-      {
-       "q": "Qual destes níveis de RAID NÃO tolera a falha de um disco?",
-       "opts": [
-        "RAID 1",
-        "RAID 5",
-        "RAID 0",
-        "RAID 6"
-       ],
-       "ok": 2,
-       "exp": "O RAID 0 divide os dados por vários discos só para ganhar velocidade e espaço. Se um falhar, perde-se o volume inteiro."
-      },
-      {
-       "q": "Porque é que o RAID não substitui uma cópia de segurança?",
-       "opts": [
-        "Porque é mais lento do que copiar para uma pen.",
-        "Porque replica também os apagamentos e a cifra feita por ransomware.",
-        "Porque só funciona em servidores.",
-        "Porque perde os dados ao reiniciar."
-       ],
-       "ok": 1,
-       "exp": "O RAID protege contra a avaria física de um disco, não contra erros humanos nem software malicioso: essas alterações são escritas em todos os discos."
-      },
-      {
-       "q": "Que tipo de cópia de segurança copia apenas o que mudou desde a última cópia completa?",
-       "opts": [
-        "Incremental",
-        "Diferencial",
-        "Completa",
-        "Espelhada"
-       ],
-       "ok": 1,
-       "exp": "A diferencial compara sempre com a última completa, por isso o restauro precisa só de dois conjuntos. A incremental compara com a cópia anterior, seja ela qual for."
-      },
-      {
-       "q": "O que diz a regra 3-2-1?",
-       "opts": [
-        "Três cópias, em dois suportes diferentes, uma delas fora do local.",
-        "Três discos em RAID, duas fontes e uma UPS.",
-        "Copiar três vezes por dia, dois dias por semana, um mês por ano.",
-        "Três utilizadores, dois administradores e um convidado."
-       ],
-       "ok": 0,
-       "exp": "É a regra mais usada para garantir que nenhuma ocorrência única, como um incêndio ou um roubo, destrói todas as cópias ao mesmo tempo."
-      },
-      {
-       "q": "Um serviço com 99,9% de disponibilidade anual pode estar parado quanto tempo por ano?",
-       "opts": [
-        "Cerca de 9 horas",
-        "Cerca de 9 minutos",
-        "Cerca de 3 dias",
-        "Praticamente nada"
-       ],
-       "ok": 0,
-       "exp": "0,1% de um ano são aproximadamente 8 horas e 46 minutos. Por isso, em serviços críticos, fala-se em 99,99% ou mais."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     },
     {
      "id": "p1duvhq0",
      "title": "Noção de “Job Control”",
-     "html": "<p><strong>Job control</strong> é o controlo dos trabalhos que o computador executa: lançá-los, pô-los em fila, dar-lhes prioridade, suspendê-los, retomá-los e agendá-los para correr sem ninguém estar presente.</p><h2>1. De onde vem a ideia</h2><p>Nos primeiros computadores não havia interatividade. Os programas e os dados eram entregues em cartões perfurados e executados em <strong>lote</strong> (<i>batch</i>), um a seguir ao outro, sem intervenção humana. Para dizer ao sistema o que fazer com cada trabalho usava-se uma linguagem própria, a <strong>JCL</strong> (<i>Job Control Language</i>).</p><p>A interatividade apareceu depois, mas a ideia do trabalho que corre sozinho nunca desapareceu: continua em todas as tarefas agendadas, nas cópias de segurança noturnas e nos processos em segundo plano.</p><h2>2. Trabalhos em primeiro e em segundo plano</h2><ul><li><strong>Primeiro plano:</strong> o programa ocupa o terminal e espera-se que termine.</li><li><strong>Segundo plano:</strong> corre sem bloquear o terminal, deixando o utilizador continuar a trabalhar.</li></ul><p>Em Linux, acrescentar <code>&amp;</code> ao fim do comando lança-o em segundo plano. O comando <code>jobs</code> lista os trabalhos da sessão, <code>fg</code> traz um para a frente e <code>bg</code> retoma-o atrás. <strong>Ctrl+Z</strong> suspende e <strong>Ctrl+C</strong> termina.</p><p>Os trabalhos lançados numa sessão terminam quando ela fecha, a não ser que se use <code>nohup</code> ou um gestor de serviços.</p><h2>3. Scripts: automatizar sequências</h2><p>Um <strong>script</strong> é um ficheiro de texto com comandos executados por ordem. Poupa tempo e elimina erros de repetição.</p><ul><li><strong>Windows:</strong> ficheiros <code>.bat</code>, mais antigos, e <strong>PowerShell</strong> (<code>.ps1</code>), muito mais capaz.</li><li><strong>Linux:</strong> <i>shell scripts</i> (<code>.sh</code>), que começam pela linha <code>#!/bin/bash</code>.</li></ul><p>Os scripts usam <strong>variáveis</strong>, <strong>condições</strong> e <strong>ciclos</strong>, e cada comando devolve um <strong>código de saída</strong>: <strong>0</strong> significa sucesso e qualquer outro valor indica erro. É esse código que permite encadear decisões, como «se a cópia correu bem, apaga os ficheiros temporários».</p><h2>4. Agendamento</h2><p>É aqui que o <i>job control</i> se torna útil no dia a dia: pôr tarefas a correr à hora certa, sem ninguém presente.</p><ul><li><strong>Windows &mdash; Agendador de Tarefas:</strong> define o programa, o gatilho (hora, arranque, início de sessão) e a conta com que corre. Pela linha de comandos usa-se <code>schtasks</code>.</li><li><strong>Linux &mdash; cron:</strong> cada linha da tabela tem cinco campos de tempo e o comando. <code>0 2 * * 1 /opt/backup.sh</code> corre às 2h00 de cada segunda-feira. Os sistemas atuais também usam <i>timers</i> do <strong>systemd</strong>.</li></ul><p>Exemplos típicos numa escola: cópia de segurança noturna, limpeza de ficheiros temporários, atualização de programas fora do horário letivo.</p><h2>5. Prioridades</h2><p>Nem todos os trabalhos têm a mesma urgência. Um processo de cópia não deve atrasar quem está a trabalhar.</p><ul><li><strong>Linux:</strong> o valor <strong><i>nice</i></strong> vai de −20 (mais prioritário) a 19 (menos prioritário). <code>nice -n 10 ./tarefa.sh</code> executa com prioridade baixa; <code>renice</code> altera a de um processo já em execução.</li><li><strong>Windows:</strong> no Gestor de Tarefas define-se a prioridade de cada processo, de Baixa a Tempo real.</li></ul><h2>6. Acompanhar e terminar</h2><p>Depois de lançado, é preciso saber como vai o trabalho. <code>tasklist</code> e <code>ps</code> listam os processos; <code>taskkill</code> e <code>kill</code> terminam-nos pelo <strong>PID</strong>. Os trabalhos agendados deixam <strong>registos</strong>, que devem ser consultados: uma cópia de segurança que falha há três semanas sem ninguém reparar é pior do que não existir.</p><h2>Resumo</h2><ul><li><i>Job control</i> é lançar, acompanhar, priorizar e agendar trabalhos.</li><li>Vem do <strong>processamento em lote</strong>, e mantém-se nas tarefas automáticas de hoje.</li><li>Os trabalhos correm em <strong>primeiro</strong> ou em <strong>segundo plano</strong>.</li><li>Os <strong>scripts</strong> automatizam sequências; o <strong>código de saída 0</strong> significa sucesso.</li><li>O <strong>Agendador de Tarefas</strong> e o <strong>cron</strong> executam trabalhos à hora marcada; o <i>nice</i> e as prioridades evitam que atrapalhem.</li></ul>",
-     "quiz": [
-      {
-       "q": "Em Linux, o que faz acrescentar & ao fim de um comando?",
-       "opts": [
-        "Executa o comando com privilégios de administrador.",
-        "Lança o comando em segundo plano, libertando o terminal.",
-        "Repete o comando até ser interrompido.",
-        "Guarda o resultado num ficheiro."
-       ],
-       "ok": 1,
-       "exp": "Com & o trabalho corre em segundo plano. Com jobs vê-se a lista, com fg traz-se para a frente e com bg retoma-se atrás."
-      },
-      {
-       "q": "Que código de saída indica que um comando terminou com sucesso?",
-       "opts": [
-        "1",
-        "0",
-        "−1",
-        "200"
-       ],
-       "ok": 1,
-       "exp": "Por convenção, 0 significa sucesso e qualquer outro valor indica erro. É isso que permite encadear decisões nos scripts."
-      },
-      {
-       "q": "A linha de cron 0 2 * * 1 /opt/backup.sh executa o script quando?",
-       "opts": [
-        "Todos os dias às 2h00.",
-        "Às 2h00 de cada segunda-feira.",
-        "No primeiro dia de cada mês, às 2h00.",
-        "A cada 2 horas, de segunda a sexta."
-       ],
-       "ok": 1,
-       "exp": "Os cinco campos são minuto, hora, dia do mês, mês e dia da semana. Aqui: minuto 0, hora 2, qualquer dia do mês, qualquer mês, dia 1 da semana."
-      },
-      {
-       "q": "Queres que uma tarefa pesada corra sem atrapalhar quem está a usar o computador. O que fazes em Linux?",
-       "opts": [
-        "Executas com nice e um valor alto, por exemplo nice -n 10.",
-        "Executas com sudo.",
-        "Lanças a tarefa em primeiro plano.",
-        "Aumentas a prioridade para −20."
-       ],
-       "ok": 0,
-       "exp": "Valores de nice mais altos significam menos prioridade. O −20 seria o contrário: daria prioridade máxima e atrapalharia ainda mais."
-      },
-      {
-       "q": "Qual destas é a ferramenta do Windows para executar tarefas a horas certas?",
-       "opts": [
-        "Gestor de Dispositivos",
-        "Agendador de Tarefas",
-        "Visualizador de Eventos",
-        "Monitor de Recursos"
-       ],
-       "ok": 1,
-       "exp": "O Agendador de Tarefas define o programa, o gatilho e a conta com que corre. Pela linha de comandos equivale ao schtasks."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     },
     {
      "id": "p6ekagy0",
      "title": "Tipos de funções dos Sistemas Operativos",
-     "html": "<p>Nem todos os sistemas operativos fazem o mesmo nem servem para o mesmo. Um telemóvel, um servidor, uma máquina industrial e um relógio inteligente têm necessidades diferentes, e por isso existem <strong>tipos</strong> de sistemas operativos, classificados por diversos critérios.</p><h2>1. Quanto ao número de utilizadores</h2><ul><li><strong>Monoutilizador:</strong> pensado para uma pessoa de cada vez. É o caso típico de um computador pessoal ou de um telemóvel.</li><li><strong>Multiutilizador:</strong> vários utilizadores em simultâneo, cada um com conta, ficheiros e permissões próprias. É o caso dos servidores Linux e do Windows Server.</li></ul><p>Atenção: ter várias contas no mesmo computador não faz dele multiutilizador. Isso só acontece quando vários utilizadores estão <em>ativos ao mesmo tempo</em>.</p><h2>2. Quanto ao número de tarefas</h2><ul><li><strong>Monotarefa:</strong> executa um programa de cada vez, como o MS-DOS.</li><li><strong>Multitarefa:</strong> vários programas em execução aparente simultânea, repartindo o processador. É o que fazem todos os sistemas atuais.</li></ul><h2>3. Quanto ao tempo de resposta</h2><ul><li><strong>Interativos:</strong> privilegiam a resposta rápida ao utilizador. Windows, macOS, Ubuntu.</li><li><strong>Em lote (<i>batch</i>):</strong> executam filas de trabalhos sem intervenção, otimizando o aproveitamento da máquina.</li><li><strong>De tempo real:</strong> garantem resposta <strong>dentro de um prazo máximo</strong>. É o critério decisivo: não se trata de ser rápido, mas de ser <em>previsível</em>. Usam-se em travagens ABS, equipamento médico e controlo industrial. Um atraso é uma falha, mesmo que o resultado esteja certo.</li></ul><h2>4. Quanto à arquitetura</h2><ul><li><strong>Centralizados:</strong> correm numa só máquina.</li><li><strong>Distribuídos:</strong> coordenam vários computadores ligados em rede, que se apresentam ao utilizador como um só sistema.</li><li><strong>Em rede:</strong> cada máquina mantém o seu sistema, mas partilha recursos com as outras.</li></ul><h2>5. Quanto ao equipamento</h2><ul><li><strong>De secretária:</strong> Windows, macOS, distribuições Linux.</li><li><strong>De servidor:</strong> sem interface gráfica pesada, otimizados para estabilidade e serviços, com funcionamento contínuo.</li><li><strong>Móveis:</strong> Android e iOS, com gestão agressiva da bateria e aplicações isoladas umas das outras.</li><li><strong>Embebidos:</strong> equipamentos com função única, como routers, televisores ou automóveis, muitas vezes com memória reduzida.</li></ul><h2>6. As funções que todos partilham</h2><p>Por mais diferentes que sejam, todos desempenham o mesmo conjunto de funções: <strong>gestão de processos</strong>, <strong>gestão de memória</strong>, <strong>gestão de ficheiros</strong>, <strong>gestão de dispositivos</strong>, <strong>interface com o utilizador</strong> e <strong>proteção</strong>. O que muda é o peso dado a cada uma.</p><p>Os programas acedem a essas funções através das <strong>chamadas ao sistema</strong>, que formam a <strong>API</strong> do sistema operativo: no Windows, a Win32 e a WinRT; em Linux e macOS, a norma POSIX. É por isso que um programa escrito para Windows não corre tal e qual em Linux: pede serviços que o outro sistema não oferece com o mesmo nome.</p><h2>Resumo</h2><ul><li>Os sistemas classificam-se por número de utilizadores, número de tarefas, tempo de resposta, arquitetura e tipo de equipamento.</li><li><strong>Tempo real</strong> não significa rápido, significa <strong>dentro de um prazo garantido</strong>.</li><li>Os sistemas <strong>distribuídos</strong> apresentam vários computadores como se fossem um só.</li><li>Todos partilham as mesmas funções essenciais; muda a ênfase.</li><li>As <strong>chamadas ao sistema</strong> formam a API, e é por aí que os programas pedem serviços.</li></ul>",
-     "quiz": [
-      {
-       "q": "O que caracteriza um sistema operativo de tempo real?",
-       "opts": [
-        "Ser o mais rápido do mercado.",
-        "Garantir resposta dentro de um prazo máximo previsível.",
-        "Mostrar sempre a hora exata.",
-        "Executar apenas uma tarefa de cada vez."
-       ],
-       "ok": 1,
-       "exp": "O essencial é a previsibilidade. Num sistema de travagem, uma resposta correta mas tardia é uma falha."
-      },
-      {
-       "q": "Um computador da escola tem contas para 25 alunos, mas só um usa de cada vez. É um sistema multiutilizador?",
-       "opts": [
-        "Sim, porque tem várias contas.",
-        "Não, porque multiutilizador significa vários utilizadores ativos em simultâneo.",
-        "Sim, desde que as contas tenham palavra-passe.",
-        "Só se estiver ligado em rede."
-       ],
-       "ok": 1,
-       "exp": "Ter várias contas é apenas organização de perfis. Multiutilizador implica vários utilizadores a trabalhar ao mesmo tempo, como num servidor."
-      },
-      {
-       "q": "Que tipo de sistema operativo corre num router doméstico?",
-       "opts": [
-        "Embebido",
-        "Distribuído",
-        "De tempo real estrito",
-        "De secretária"
-       ],
-       "ok": 0,
-       "exp": "É um sistema embebido: equipamento com função única, recursos limitados e um sistema reduzido ao essencial."
-      },
-      {
-       "q": "Porque é que um programa escrito para Windows não corre diretamente em Linux?",
-       "opts": [
-        "Porque os processadores são diferentes.",
-        "Porque usa chamadas ao sistema e bibliotecas que o outro sistema não oferece.",
-        "Porque o Linux não suporta interface gráfica.",
-        "Porque os ficheiros executáveis não cabem em ext4."
-       ],
-       "ok": 1,
-       "exp": "Cada sistema tem a sua API. O programa pede serviços pelos nomes do Windows, que o Linux não disponibiliza da mesma forma."
-      },
-      {
-       "q": "Qual destas NÃO é uma função essencial de um sistema operativo?",
-       "opts": [
-        "Gestão de memória",
-        "Gestão de ficheiros",
-        "Edição de vídeo",
-        "Gestão de dispositivos"
-       ],
-       "ok": 2,
-       "exp": "Editar vídeo é tarefa de uma aplicação. O sistema operativo gere processos, memória, ficheiros, dispositivos, interface e proteção."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     },
     {
      "id": "p7jb693r",
      "title": "O conceito Multitarefa",
-     "html": "<p><strong>Multitarefa</strong> é a capacidade de um sistema operativo manter vários programas em execução ao mesmo tempo. É o que permite ouvir música, descarregar um ficheiro e escrever um trabalho sem fechar nada.</p><h2>1. Concorrência e paralelismo</h2><p>São duas ideias próximas, mas diferentes:</p><ul><li><strong>Concorrência:</strong> vários programas <em>em curso</em>, alternando no processador. Num processador de um só núcleo, só um corre em cada instante; a alternância é tão rápida que parece simultânea.</li><li><strong>Paralelismo:</strong> vários programas a correr <em>mesmo ao mesmo tempo</em>, em núcleos diferentes.</li></ul><p>Um processador de seis núcleos executa seis fluxos em paralelo, mas mantém centenas de processos concorrentes.</p><h2>2. Como funciona</h2><p>O sistema dá a cada processo uma pequena fatia de tempo, o <strong>quantum</strong>, normalmente de poucos milissegundos. Quando a fatia acaba, ou quando o processo fica à espera de uma operação de entrada e saída, o sistema guarda o seu estado e passa ao seguinte. A essa troca chama-se <strong>mudança de contexto</strong>.</p><p>Guardar e repor registos e tabelas tem um custo: trocar demasiadas vezes desperdiça tempo. Um quantum muito curto gasta o processador em trocas; muito longo torna o sistema lento a responder.</p><h2>3. Multitarefa cooperativa e preemptiva</h2><table><thead><tr><th></th><th>Cooperativa</th><th>Preemptiva</th></tr></thead><tbody><tr><td>Quem decide a troca</td><td>O próprio programa, quando cede</td><td>O sistema operativo, pelo relógio</td></tr><tr><td>Se um programa bloquear</td><td>Bloqueia o sistema inteiro</td><td>Os outros continuam a correr</td></tr><tr><td>Exemplos</td><td>Windows 3.x, Mac OS clássico</td><td>Windows, Linux, macOS, Android</td></tr></tbody></table><p>Todos os sistemas atuais são <strong>preemptivos</strong>: o sistema pode retirar o processador a um processo a qualquer momento. É por isso que uma aplicação que encrava já não obriga a reiniciar o computador.</p><h2>4. Processos e threads</h2><ul><li>Um <strong>processo</strong> é um programa em execução, com memória própria e isolada.</li><li>Uma <strong><i>thread</i></strong> é uma linha de execução dentro de um processo. Várias <i>threads</i> do mesmo processo <strong>partilham a memória</strong>, o que torna a comunicação rápida, mas exige cuidado com acessos simultâneos.</li></ul><p>Um navegador usa processos separados por separador, para que um site que falhe não derrube os outros, e dentro de cada um usa <i>threads</i> para desenhar, descarregar e executar código em paralelo.</p><h2>5. Estados de um processo</h2><ul><li><strong>Novo:</strong> a ser criado.</li><li><strong>Pronto:</strong> tem tudo o que precisa e espera pelo processador.</li><li><strong>Em execução:</strong> está a usar o processador.</li><li><strong>Bloqueado:</strong> espera por um acontecimento, normalmente uma operação de entrada e saída.</li><li><strong>Terminado:</strong> concluiu.</li></ul><p>Num computador com dezenas de programas abertos, a maioria dos processos está <strong>bloqueada ou pronta</strong>, não em execução. Por isso é possível ter centenas de processos num processador de poucos núcleos.</p><h2>6. Vantagens e limites</h2><p>A multitarefa aproveita melhor o processador, porque enquanto um processo espera pelo disco outro trabalha, e permite usar o computador de forma natural. Mas tem limites: cada processo consome memória, as mudanças de contexto custam tempo, e quando a memória acaba o sistema começa a usar o disco como extensão, tornando tudo muito mais lento.</p><h2>Resumo</h2><ul><li><strong>Concorrência</strong> é alternar; <strong>paralelismo</strong> é correr ao mesmo tempo em vários núcleos.</li><li>O sistema reparte o tempo em <strong>quanta</strong> e troca de processo com uma <strong>mudança de contexto</strong>.</li><li>A multitarefa <strong>preemptiva</strong> impede que um programa bloqueie o sistema.</li><li><strong>Processos</strong> têm memória isolada; <strong>threads</strong> partilham a memória do processo.</li><li>A maioria dos processos está <strong>pronta ou bloqueada</strong>, não em execução.</li></ul>",
-     "quiz": [
-      {
-       "q": "Qual é a diferença entre concorrência e paralelismo?",
-       "opts": [
-        "Concorrência é alternar entre tarefas; paralelismo é executá-las ao mesmo tempo em núcleos diferentes.",
-        "São sinónimos.",
-        "Concorrência só existe em servidores.",
-        "Paralelismo aplica-se a threads e concorrência a processos."
-       ],
-       "ok": 0,
-       "exp": "Num núcleo único há concorrência mas não paralelismo: a alternância é rápida e parece simultânea. Com vários núcleos há execução realmente simultânea."
-      },
-      {
-       "q": "O que é uma mudança de contexto?",
-       "opts": [
-        "A passagem do modo utilizador para o modo núcleo.",
-        "Guardar o estado do processo atual e repor o do seguinte.",
-        "A troca entre duas janelas abertas.",
-        "A mudança de prioridade de um processo."
-       ],
-       "ok": 1,
-       "exp": "É o que permite alternar entre processos. Tem um custo em tempo, e por isso o quantum não pode ser demasiado curto."
-      },
-      {
-       "q": "Numa multitarefa cooperativa, o que acontece se um programa encravar sem ceder o processador?",
-       "opts": [
-        "O sistema retira-lhe o processador ao fim de alguns milissegundos.",
-        "O sistema inteiro fica bloqueado.",
-        "Só esse programa fecha.",
-        "O processo passa ao estado bloqueado."
-       ],
-       "ok": 1,
-       "exp": "Na multitarefa cooperativa a troca depende da boa vontade do programa. Por isso os sistemas atuais são preemptivos: é o sistema que decide, pelo relógio."
-      },
-      {
-       "q": "Qual é a diferença essencial entre um processo e uma thread?",
-       "opts": [
-        "O processo tem memória própria; as threads do mesmo processo partilham a memória.",
-        "A thread é mais rápida porque corre em modo núcleo.",
-        "O processo só existe em Linux.",
-        "A thread não pode ser interrompida."
-       ],
-       "ok": 0,
-       "exp": "Threads do mesmo processo partilham memória, o que acelera a comunicação mas exige cuidados com acessos simultâneos aos mesmos dados."
-      },
-      {
-       "q": "Num computador com 200 processos e 6 núcleos, em que estado está a maioria dos processos?",
-       "opts": [
-        "Em execução",
-        "Pronta ou bloqueada",
-        "Terminada",
-        "Nova"
-       ],
-       "ok": 1,
-       "exp": "Só podem estar em execução tantos processos quantos os núcleos. Os restantes esperam pela vez (pronto) ou por uma operação de E/S (bloqueado)."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     },
     {
      "id": "pzc1v1fz",
      "title": "Partilha de informação e comunicação entre computadores",
-     "html": "<p>Hoje nenhum computador trabalha isolado. O sistema operativo trata de <strong>partilhar informação</strong> entre programas da mesma máquina e de <strong>comunicar</strong> com outros computadores através da rede.</p><h2>1. Comunicação dentro do mesmo computador</h2><p>Os processos têm memória isolada, por isso precisam de mecanismos próprios para trocar dados. Chamam-se <strong>comunicação entre processos</strong> (IPC):</p><ul><li><strong>Ficheiros:</strong> a forma mais simples, embora lenta.</li><li><strong><i>Pipes</i>:</strong> ligam a saída de um programa à entrada de outro. Em <code>dir | find «txt»</code>, o <i>pipe</i> é a barra vertical.</li><li><strong>Memória partilhada:</strong> dois processos acedem à mesma zona de memória. É o método mais rápido, mas exige sincronização.</li><li><strong><i>Sockets</i>:</strong> servem tanto na mesma máquina como através da rede. São a base de quase toda a comunicação na Internet.</li><li><strong>Área de transferência:</strong> o copiar e colar é também partilha de informação gerida pelo sistema.</li></ul><h2>2. Comunicação em rede</h2><p>Para dois computadores falarem, precisam de <strong>protocolos</strong>: regras comuns sobre como a informação é formatada e enviada.</p><ul><li><strong>IP:</strong> dá um endereço a cada máquina e encaminha os pacotes.</li><li><strong>TCP:</strong> garante que tudo chega, inteiro e por ordem. Usado em páginas, correio e transferência de ficheiros.</li><li><strong>UDP:</strong> mais rápido, sem garantia de entrega. Usado em vídeo em direto e jogos, onde perder um pacote é melhor do que esperar por ele.</li><li><strong>HTTP/HTTPS, SMTP, DNS:</strong> protocolos de aplicação, para páginas, correio e tradução de nomes em endereços.</li></ul><p>Cada serviço escuta num <strong>porto</strong>: o 80 e o 443 para a Web, o 445 para a partilha de ficheiros do Windows. O conjunto endereço IP mais porto identifica um ponto de comunicação.</p><h2>3. Partilha de ficheiros e de impressoras</h2><ul><li><strong>SMB</strong> é o protocolo de partilha do Windows, usado também pelo Samba em Linux. Daí os caminhos do género <code>\\\\servidor\\turmas</code>.</li><li><strong>NFS</strong> é o equivalente tradicional do mundo Unix.</li><li>As <strong>impressoras partilhadas</strong> funcionam da mesma forma: uma máquina disponibiliza o dispositivo e gere a fila de impressão.</li></ul><p>Nas partilhas há <strong>dois níveis de permissões</strong>: as da partilha e as do sistema de ficheiros. Vale sempre a mais restritiva das duas, e é essa a origem de muitas confusões em redes escolares.</p><h2>4. Organização da rede</h2><ul><li><strong>Grupo de trabalho:</strong> cada computador tem as suas contas. Simples, mas difícil de gerir com muitas máquinas.</li><li><strong>Domínio:</strong> um servidor central, com <i>Active Directory</i> ou LDAP, guarda as contas e as políticas. O aluno entra em qualquer computador com a mesma conta.</li><li><strong>Nuvem:</strong> os ficheiros ficam num serviço externo e sincronizam entre dispositivos.</li></ul><h2>5. Segurança na partilha</h2><ul><li><strong>Autenticação</strong> em todos os acessos, sem partilhas abertas a toda a gente.</li><li><strong>Cifra</strong>: HTTPS na Web, SMB 3 com cifra nas partilhas, VPN para acesso remoto.</li><li><strong>Menor privilégio</strong>: leitura para quem só precisa de consultar.</li><li><strong>Registos</strong> de acesso, para saber quem leu ou alterou o quê.</li></ul><p>Uma pasta partilhada sem palavra-passe numa rede escolar é um problema à espera de acontecer: qualquer pessoa ligada à rede lhe acede.</p><h2>Resumo</h2><ul><li>Dentro da máquina, os processos comunicam por <strong>ficheiros, <i>pipes</i>, memória partilhada e <i>sockets</i></strong>.</li><li>Na rede, o <strong>TCP</strong> garante a entrega e o <strong>UDP</strong> privilegia a rapidez.</li><li>O <strong>SMB</strong> partilha ficheiros e impressoras em Windows; cada serviço escuta num <strong>porto</strong>.</li><li>Nas partilhas vale sempre a <strong>permissão mais restritiva</strong>.</li><li>Autenticação, cifra e menor privilégio são obrigatórios em qualquer partilha.</li></ul>",
-     "quiz": [
-      {
-       "q": "Em dir | find «txt», que mecanismo de comunicação está a ser usado?",
-       "opts": [
-        "Um socket",
-        "Um pipe",
-        "Memória partilhada",
-        "Um ficheiro temporário"
-       ],
-       "ok": 1,
-       "exp": "A barra vertical cria um pipe: a saída do primeiro comando passa diretamente para a entrada do segundo, sem ficheiros intermédios."
-      },
-      {
-       "q": "Qual é a diferença entre TCP e UDP?",
-       "opts": [
-        "O TCP garante a entrega e a ordem; o UDP é mais rápido mas não garante.",
-        "O TCP é para redes locais e o UDP para a Internet.",
-        "O UDP é mais seguro porque cifra os dados.",
-        "Não há diferença prática."
-       ],
-       "ok": 0,
-       "exp": "O TCP confirma e reordena os pacotes, por isso é usado em páginas e ficheiros. O UDP não espera por confirmações, o que serve melhor vídeo em direto e jogos."
-      },
-      {
-       "q": "Numa pasta partilhada, as permissões de partilha dão Leitura e as do NTFS dão Modificar. O que pode o utilizador fazer?",
-       "opts": [
-        "Modificar, porque o NTFS prevalece.",
-        "Apenas ler, porque vale a permissão mais restritiva.",
-        "Nada, porque as permissões estão em conflito.",
-        "Depende de quem criou a pasta."
-       ],
-       "ok": 1,
-       "exp": "Combinam-se os dois níveis e aplica-se sempre o mais restritivo. É a origem de muitas confusões na configuração de partilhas."
-      },
-      {
-       "q": "Qual é a vantagem de um domínio em relação a um grupo de trabalho?",
-       "opts": [
-        "As contas são centralizadas e o utilizador entra em qualquer computador.",
-        "A rede fica mais rápida.",
-        "Deixa de ser preciso usar palavras-passe.",
-        "Permite ligar mais impressoras."
-       ],
-       "ok": 0,
-       "exp": "Num domínio, um servidor central guarda contas e políticas. Num grupo de trabalho, cada máquina teria de ter a conta de cada aluno."
-      },
-      {
-       "q": "Qual destas práticas NÃO protege uma partilha de ficheiros na escola?",
-       "opts": [
-        "Exigir autenticação em todos os acessos.",
-        "Dar apenas leitura a quem só precisa de consultar.",
-        "Partilhar a pasta para toda a gente, sem palavra-passe, para simplificar.",
-        "Usar SMB com cifra."
-       ],
-       "ok": 2,
-       "exp": "Uma partilha aberta fica acessível a qualquer pessoa ligada à rede, incluindo quem não devia. A regra é sempre o menor privilégio."
-      }
-     ],
-     "subs": [],
-     "from": "2027-02-02"
+     "html": "",
+     "quiz": [],
+     "from": "2027-02-02",
+     "subs": []
     }
    ]
   },
@@ -901,4 +453,4 @@
   }
  ],
  "glossary": []
-    }
+}
