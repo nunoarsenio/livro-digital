@@ -492,7 +492,7 @@
        "exp": "Começa-se por medir: ver se o que está esgotado é o processador, a memória ou o disco, e que processo está a consumi-lo. Só depois se escolhe a solução."
       }
      ],
-     "from": "2027-02-02",
+     "from": "2026-11-28",
      "subs": []
     },
     {
@@ -556,7 +556,7 @@
        "exp": "As permissões da pasta e do ficheiro combinam-se. Sem autorização para entrar na pasta, o ficheiro é inacessível, mesmo com permissão de leitura."
       }
      ],
-     "from": "2027-02-02",
+     "from": "2026-11-28",
      "subs": []
     },
     {
@@ -620,13 +620,13 @@
        "exp": "0,1% de um ano são aproximadamente 8 horas e 46 minutos. Por isso, em serviços críticos, fala-se em 99,99% ou mais."
       }
      ],
-     "from": "2027-02-02",
-     "subs": []
+     "subs": [],
+     "from": "2026-11-28"
     },
     {
      "id": "p1duvhq0",
      "title": "Noção de “Job Control”",
-     "html": "<p><strong>Job control</strong> é o controlo dos trabalhos que o computador executa: lançá-los, pô-los em fila, dar-lhes prioridade, suspendê-los, retomá-los e agendá-los para correr sem ninguém estar presente.</p><h2>1. De onde vem a ideia</h2><p>Nos primeiros computadores não havia interatividade. Os programas e os dados eram entregues em cartões perfurados e executados em <strong>lote</strong> (<i>batch</i>), um a seguir ao outro, sem intervenção humana. Para dizer ao sistema o que fazer com cada trabalho usava-se uma linguagem própria, a <strong>JCL</strong> (<i>Job Control Language</i>).</p><p>A interatividade apareceu depois, mas a ideia do trabalho que corre sozinho nunca desapareceu: continua em todas as tarefas agendadas, nas cópias de segurança noturnas e nos processos em segundo plano.</p><h2>2. Trabalhos em primeiro e em segundo plano</h2><ul><li><strong>Primeiro plano:</strong> o programa ocupa o terminal e espera-se que termine.</li><li><strong>Segundo plano:</strong> corre sem bloquear o terminal, deixando o utilizador continuar a trabalhar.</li></ul><p>Em Linux, acrescentar <code>&amp;</code> ao fim do comando lança-o em segundo plano. O comando <code>jobs</code> lista os trabalhos da sessão, <code>fg</code> traz um para a frente e <code>bg</code> retoma-o atrás. <strong>Ctrl+Z</strong> suspende e <strong>Ctrl+C</strong> termina.</p><p>Os trabalhos lançados numa sessão terminam quando ela fecha, a não ser que se use <code>nohup</code> ou um gestor de serviços.</p><h2>3. Scripts: automatizar sequências</h2><p>Um <strong>script</strong> é um ficheiro de texto com comandos executados por ordem. Poupa tempo e elimina erros de repetição.</p><ul><li><strong>Windows:</strong> ficheiros <code>.bat</code>, mais antigos, e <strong>PowerShell</strong> (<code>.ps1</code>), muito mais capaz.</li><li><strong>Linux:</strong> <i>shell scripts</i> (<code>.sh</code>), que começam pela linha <code>#!/bin/bash</code>.</li></ul><p>Os scripts usam <strong>variáveis</strong>, <strong>condições</strong> e <strong>ciclos</strong>, e cada comando devolve um <strong>código de saída</strong>: <strong>0</strong> significa sucesso e qualquer outro valor indica erro. É esse código que permite encadear decisões, como «se a cópia correu bem, apaga os ficheiros temporários».</p><h2>4. Agendamento</h2><p>É aqui que o <i>job control</i> se torna útil no dia a dia: pôr tarefas a correr à hora certa, sem ninguém presente.</p><ul><li><strong>Windows &mdash; Agendador de Tarefas:</strong> define o programa, o gatilho (hora, arranque, início de sessão) e a conta com que corre. Pela linha de comandos usa-se <code>schtasks</code>.</li><li><strong>Linux &mdash; cron:</strong> cada linha da tabela tem cinco campos de tempo e o comando. <code>0 2 * * 1 /opt/backup.sh</code> corre às 2h00 de cada segunda-feira. Os sistemas atuais também usam <i>timers</i> do <strong>systemd</strong>.</li></ul><p>Exemplos típicos numa escola: cópia de segurança noturna, limpeza de ficheiros temporários, atualização de programas fora do horário letivo.</p><h2>5. Prioridades</h2><p>Nem todos os trabalhos têm a mesma urgência. Um processo de cópia não deve atrasar quem está a trabalhar.</p><ul><li><strong>Linux:</strong> o valor <strong><i>nice</i></strong> vai de −20 (mais prioritário) a 19 (menos prioritário). <code>nice -n 10 ./tarefa.sh</code> executa com prioridade baixa; <code>renice</code> altera a de um processo já em execução.</li><li><strong>Windows:</strong> no Gestor de Tarefas define-se a prioridade de cada processo, de Baixa a Tempo real.</li></ul><h2>6. Acompanhar e terminar</h2><p>Depois de lançado, é preciso saber como vai o trabalho. <code>tasklist</code> e <code>ps</code> listam os processos; <code>taskkill</code> e <code>kill</code> terminam-nos pelo <strong>PID</strong>. Os trabalhos agendados deixam <strong>registos</strong>, que devem ser consultados: uma cópia de segurança que falha há três semanas sem ninguém reparar é pior do que não existir.</p><h2>Resumo</h2><ul><li><i>Job control</i> é lançar, acompanhar, priorizar e agendar trabalhos.</li><li>Vem do <strong>processamento em lote</strong>, e mantém-se nas tarefas automáticas de hoje.</li><li>Os trabalhos correm em <strong>primeiro</strong> ou em <strong>segundo plano</strong>.</li><li>Os <strong>scripts</strong> automatizam sequências; o <strong>código de saída 0</strong> significa sucesso.</li><li>O <strong>Agendador de Tarefas</strong> e o <strong>cron</strong> executam trabalhos à hora marcada; o <i>nice</i> e as prioridades evitam que atrapalhem.</li></ul>",
+     "html": "<p><strong>Job control</strong> é o controlo dos trabalhos que o computador executa: lançá-los, pô-los em fila, dar-lhes prioridade, suspendê-los, retomá-los e agendá-los para correr sem ninguém estar presente.</p><h2>1. De onde vem a ideia</h2><p>Nos primeiros computadores não havia interatividade. Os programas e os dados eram entregues em cartões perfurados e executados em <strong>lote</strong> (<i>batch</i>), um a seguir ao outro, sem intervenção humana. Para dizer ao sistema o que fazer com cada trabalho usava-se uma linguagem própria, a <strong>JCL</strong> (<i>Job Control Language</i>).</p><p>A interatividade apareceu depois, mas a ideia do trabalho que corre sozinho nunca desapareceu: continua em todas as tarefas agendadas, nas cópias de segurança noturnas e nos processos em segundo plano.</p><h2>2. Trabalhos em primeiro e em segundo plano</h2><ul><li><strong>Primeiro plano:</strong> o programa ocupa o terminal e espera-se que termine.</li><li><strong>Segundo plano:</strong> corre sem bloquear o terminal, deixando o utilizador continuar a trabalhar.</li></ul><p>Em Linux, acrescentar <code>&amp;</code> ao fim do comando lança-o em segundo plano. O comando <code>jobs</code> lista os trabalhos da sessão, <code>fg</code> traz um para a frente e <code>bg</code> retoma-o atrás. <strong>Ctrl+Z</strong> suspende e <strong>Ctrl+C</strong> termina.</p><p>Os trabalhos lançados numa sessão terminam quando ela fecha, a não ser que se use <code>nohup</code> ou um gestor de serviços.</p><h2>3. Scripts: automatizar sequências</h2><p>Um <strong>script</strong> é um ficheiro de texto com comandos executados por ordem. Poupa tempo e elimina erros de repetição.</p><ul><li><strong>Windows:</strong> ficheiros <code>.bat</code>, mais antigos, e <strong>PowerShell</strong> (<code>.ps1</code>), muito mais capaz.</li><li><strong>Linux:</strong> <i>shell scripts</i> (<code>.sh</code>), que começam pela linha <code>#!/bin/bash</code>.</li></ul><p>Os scripts usam <strong>variáveis</strong>, <strong>condições</strong> e <strong>ciclos</strong>, e cada comando devolve um <strong>código de saída</strong>: <strong>0</strong> significa sucesso e qualquer outro valor indica erro. É esse código que permite encadear decisões, como «se a cópia correu bem, apaga os ficheiros temporários».</p><h2>4. Agendamento</h2><p>É aqui que o <i>job control</i> se torna útil no dia a dia: pôr tarefas a correr à hora certa, sem ninguém presente.</p><ul><li><strong>Windows — Agendador de Tarefas:</strong> define o programa, o gatilho (hora, arranque, início de sessão) e a conta com que corre. Pela linha de comandos usa-se <code>schtasks</code>.</li><li><strong>Linux — cron:</strong> cada linha da tabela tem cinco campos de tempo e o comando. <code>0 2 * * 1 /opt/backup.sh</code> corre às 2h00 de cada segunda-feira. Os sistemas atuais também usam <i>timers</i> do <strong>systemd</strong>.</li></ul><p>Exemplos típicos numa escola: cópia de segurança noturna, limpeza de ficheiros temporários, atualização de programas fora do horário letivo.</p><h2>5. Prioridades</h2><p>Nem todos os trabalhos têm a mesma urgência. Um processo de cópia não deve atrasar quem está a trabalhar.</p><ul><li><strong>Linux:</strong> o valor <strong><i>nice</i></strong> vai de −20 (mais prioritário) a 19 (menos prioritário). <code>nice -n 10 ./tarefa.sh</code> executa com prioridade baixa; <code>renice</code> altera a de um processo já em execução.</li><li><strong>Windows:</strong> no Gestor de Tarefas define-se a prioridade de cada processo, de Baixa a Tempo real.</li></ul><h2>6. Acompanhar e terminar</h2><p>Depois de lançado, é preciso saber como vai o trabalho. <code>tasklist</code> e <code>ps</code> listam os processos; <code>taskkill</code> e <code>kill</code> terminam-nos pelo <strong>PID</strong>. Os trabalhos agendados deixam <strong>registos</strong>, que devem ser consultados: uma cópia de segurança que falha há três semanas sem ninguém reparar é pior do que não existir.</p><h2>Resumo</h2><ul><li><i>Job control</i> é lançar, acompanhar, priorizar e agendar trabalhos.</li><li>Vem do <strong>processamento em lote</strong>, e mantém-se nas tarefas automáticas de hoje.</li><li>Os trabalhos correm em <strong>primeiro</strong> ou em <strong>segundo plano</strong>.</li><li>Os <strong>scripts</strong> automatizam sequências; o <strong>código de saída 0</strong> significa sucesso.</li><li>O <strong>Agendador de Tarefas</strong> e o <strong>cron</strong> executam trabalhos à hora marcada; o <i>nice</i> e as prioridades evitam que atrapalhem.</li></ul>",
      "quiz": [
       {
        "q": "Em Linux, o que faz acrescentar & ao fim de um comando?",
@@ -684,7 +684,7 @@
        "exp": "O Agendador de Tarefas define o programa, o gatilho e a conta com que corre. Pela linha de comandos equivale ao schtasks."
       }
      ],
-     "from": "2027-02-02",
+     "from": "2026-11-28",
      "subs": []
     },
     {
@@ -748,7 +748,7 @@
        "exp": "Editar vídeo é tarefa de uma aplicação. O sistema operativo gere processos, memória, ficheiros, dispositivos, interface e proteção."
       }
      ],
-     "from": "2027-02-02",
+     "from": "2026-11-28",
      "subs": []
     },
     {
@@ -812,7 +812,7 @@
        "exp": "Só podem estar em execução tantos processos quantos os núcleos. Os restantes esperam pela vez (pronto) ou por uma operação de E/S (bloqueado)."
       }
      ],
-     "from": "2027-02-02",
+     "from": "2026-11-28",
      "subs": []
     },
     {
@@ -876,7 +876,7 @@
        "exp": "Uma partilha aberta fica acessível a qualquer pessoa ligada à rede, incluindo quem não devia. A regra é sempre o menor privilégio."
       }
      ],
-     "from": "2027-02-02",
+     "from": "2026-11-28",
      "subs": []
     }
    ]
@@ -901,4 +901,4 @@
   }
  ],
  "glossary": []
-    }
+}
