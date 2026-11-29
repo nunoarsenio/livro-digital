@@ -1501,5 +1501,40 @@ async function initTeams(){
   route(); render();
 })();
 </script>
+<script>
+/* Deteta atualizacoes da materia sem ser preciso recarregar a mao */
+(function () {
+  var anterior = null, caixa = null;
+  function assina(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.length + ':' + h; }
+  function aviso() {
+    if (caixa) return;
+    caixa = document.createElement('div');
+    caixa.id = 'lv-upd';
+    caixa.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:99999;background:#1e5bd8;color:#fff;padding:.55rem .7rem .55rem 1rem;border-radius:11px;font:600 .86rem system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 26px rgba(15,23,42,.3);display:flex;gap:.7rem;align-items:center';
+    var txt = document.createElement('span'); txt.textContent = 'Ha uma versao nova da materia.';
+    var bt = document.createElement('button'); bt.textContent = 'Atualizar';
+    bt.style.cssText = 'background:#fff;color:#1e5bd8;border:0;border-radius:8px;padding:.32rem .7rem;font:700 .82rem system-ui;cursor:pointer';
+    bt.onclick = function () { location.reload(); };
+    var fe = document.createElement('button'); fe.textContent = '\u2715';
+    fe.style.cssText = 'background:transparent;color:#fff;border:0;font-size:.9rem;cursor:pointer;opacity:.8';
+    fe.onclick = function () { caixa.remove(); caixa = null; };
+    caixa.appendChild(txt); caixa.appendChild(bt); caixa.appendChild(fe);
+    document.body.appendChild(caixa);
+  }
+  function verificar() {
+    fetch('livro.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = assina(t);
+        if (anterior === null) { anterior = s; return; }
+        if (s !== anterior) { anterior = s; aviso(); }
+      })
+      .catch(function () {});
+  }
+  verificar();
+  setInterval(verificar, 120000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) verificar(); });
+})();
+</script>
 </body>
 </html>
