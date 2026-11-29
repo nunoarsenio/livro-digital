@@ -1536,5 +1536,12 @@ async function initTeams(){
   document.addEventListener('visibilitychange', function () { if (!document.hidden) verificar(); });
 })();
 </script>
+<style>
+/* Texto justificado e a aproveitar a largura da pagina */
+.content { max-width: min(72rem, 100%) !important; }
+.content p, .content li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+.content h1, .content h2, .content h3, .content h4, .content th, .content td { text-align: left; hyphens: manual; }
+@media (max-width: 640px) { .content p, .content li { text-align: left; } }
+</style>
 </body>
 </html>
